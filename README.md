@@ -287,17 +287,17 @@ Optimization      [▓▓▓▓░░░░░░] 40%   · Second-order methods
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=someshbharath&show_icons=true&hide_border=true&bg_color=080B14&title_color=7C3AED&icon_color=06B6D4&text_color=94A3B8&ring_color=7C3AED&rank_icon=github&include_all_commits=true" />
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=someshbharathwaj-ops&show_icons=true&hide_border=true&bg_color=080B14&title_color=7C3AED&icon_color=06B6D4&text_color=94A3B8&ring_color=7C3AED&rank_icon=github&include_all_commits=true" />
 &nbsp;
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=someshbharath&layout=compact&hide_border=true&bg_color=080B14&title_color=7C3AED&text_color=94A3B8&langs_count=6" />
+<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=someshbharathwaj-ops&layout=compact&hide_border=true&bg_color=080B14&title_color=7C3AED&text_color=94A3B8&langs_count=6" />
 
 <br><br>
 
-<img width="92%" src="https://github-readme-streak-stats.herokuapp.com?user=someshbharath&hide_border=true&background=080B14&ring=7C3AED&fire=06B6D4&currStreakLabel=94A3B8&sideLabels=94A3B8&dates=4B5563&stroke=1e1b4b&currStreakNum=E2E8F0&sideNums=E2E8F0" />
+<img width="92%" src="https://github-readme-streak-stats.herokuapp.com?user=someshbharathwaj-ops&hide_border=true&background=080B14&ring=7C3AED&fire=06B6D4&currStreakLabel=94A3B8&sideLabels=94A3B8&dates=4B5563&stroke=1e1b4b&currStreakNum=E2E8F0&sideNums=E2E8F0" />
 
 <br><br>
 
-<img width="92%" src="https://github-readme-activity-graph.vercel.app/graph?username=someshbharath&bg_color=080B14&color=7C3AED&line=7C3AED&point=06B6D4&hide_border=true&area=true&area_color=1e1b4b" />
+<img width="92%" src="https://github-readme-activity-graph.vercel.app/graph?username=someshbharathwaj-ops&bg_color=080B14&color=7C3AED&line=7C3AED&point=06B6D4&hide_border=true&area=true&area_color=1e1b4b" />
 
 </div>
 
