@@ -1,372 +1,131 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" alt="Somesh Bharathwaj. Building intelligent systems. Understanding what makes them work. B.Tech Computer Science and Engineering at Amrita Vishwa Vidyapeetham, Coimbatore; BS Data Science and Applications at IIT Madras. Diagram: in Recall, a bounded language-model path cannot write to the deterministic grading path." width="100%">
+</picture>
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=0:080B14,50:1e1b4b,100:312e81&height=280&section=header&text=Somesh%20Bharathwaj&fontSize=62&fontColor=e2e8f0&fontAlignY=45&desc=Applied%20AI%20Engineer%20%E2%80%94%20Building%20from%20First%20Principles&descSize=16&descColor=94a3b8&descAlignY=65&animation=fadeIn&stroke=7c3aed&strokeWidth=2" width="100%"/>
+I'm a computer science student working across machine learning, model architecture, intelligent systems and software engineering. I try to understand systems below their interfaces: what a model attends to, where it fails, and which part of a system has authority over a result. Everything below links to code that can be read and run. Current CGPA: 8.03/10.
 
-</div>
+## Selected work
 
-<br>
+Three projects, chosen for what can be inspected in the repositories. Each status line says what is and is not finished.
 
-<div align="center">
+### Recall
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3000&pause=800&color=7C3AED&center=true&vCenter=true&multiline=true&repeat=true&width=600&height=80&lines=Transformer+%7C+GPT+%7C+RAG+%7C+Computer+Vision+%7C+NLP;B.Tech+CSE+%40+Amrita+%C2%B7+BS+DS%26AI+%40+IIT+Madras;Engineering+AI+Systems+%E2%80%94+not+just+using+them)](https://github.com/someshbharath)
+*A tutoring platform in which the language model explains and deterministic code grades.*
 
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/recall-dark.svg">
+  <img src="assets/recall-light.svg" alt="Recall architecture: a Next.js frontend and a FastAPI gateway in front of three engines. The Adaptive Learning Engine has no language model; the Knowledge Engine handles ingestion and course-isolated search; the AI Execution Engine runs a tutor, evidence reviewer, adversarial challenger and a non-voting controller." width="100%">
+</picture>
 
-<br>
+**Status.** Working prototype from a four-person hackathon team, October 2026. Its effect on learning has not been evaluated.
 
-<div align="center">
+**Problem.** A language model used as a grader can give the same answer different marks, praise a wrong explanation, or solve the exam question when asked. Recall removes scoring authority from the model.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230A66C2.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/your-profile)
-[![Email](https://img.shields.io/badge/Email-%237C3AED.svg?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your@email.com)
-[![Profile Views](https://komarev.com/ghpvc/?username=someshbharath&color=7C3AED&style=for-the-badge&label=PROFILE+VIEWS)](https://github.com/someshbharath)
+**How it works.** Grading is algebraic: attribute closure, minimal covers, normal-form checks and a chase test for lossless joins, applied to relational-database questions. Mastery uses Bayesian Knowledge Tracing that keeps performance separate from evidence confidence, and spaced review has a working-memory cooldown. Tutoring draws only on the course's uploaded material, filtered by course, through a three-role local-model pipeline. The server refuses tutor requests during a scored attempt.
 
-</div>
+**Evidence.** 144 tests pass in a clean environment. CI runs Ruff, mypy and the test suite, and design decisions are recorded as ADRs. Grading covers relational-database problems only. The model is a 3.8B local model, so unsupported claims are reduced rather than eliminated.
 
-<br>
+**My part.** Four contributors; I made 44 of the 68 commits.
 
----
+[Repository](https://github.com/someshbharathwaj-ops/Genesis_Hackathon)
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:1e1b4b,100:0f0f1a&height=2&section=header" width="100%"/>
+### Swin-UMamba on abdominal MRI
 
-<br>
+*Training a published Mamba-based segmentation network from scratch, then examining where it succeeds, fails and looks.*
 
-## `◈ ABOUT`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/swin-umamba-dark.svg">
+  <img src="assets/swin-umamba-light.svg" alt="Bar chart of mean Dice per organ on 50 test cases, from 0.948 for the liver down to 0.485 for the right adrenal gland, with a macro mean of 0.734." width="100%">
+</picture>
 
-```
-╭──────────────────────────────────────────────────────────────────────────╮
-│                                                                          │
-│   Somesh Bharathwaj                                  [ CGPA: 8.03 ]     │
-│                                                                          │
-│   B.Tech Computer Science · Amrita Vishwa Vidyapeetham                  │
-│   BS Data Science & AI   · IIT Madras                                   │
-│                                                                          │
-│   Building toward: Applied AI Engineer                                   │
-│   Focus: Transformers · LLMs · RAG Systems · CV · NLP                   │
-│                                                                          │
-│   Year 3 · India                        Status: [▓▓▓▓▓▓░░░░] Active    │
-│                                                                          │
-╰──────────────────────────────────────────────────────────────────────────╯
-```
+**Status.** Completed experiment: one fold, 2D configuration, 1000 epochs, on the 13-organ AMOS22 MR task. The code builds on the released implementation by Liu et al. ([paper](https://arxiv.org/abs/2402.03302)) and nnU-Net. The numbers are not a replication of the paper's setup.
 
-I'm not trying to apply every new framework. I'm trying to understand how this field actually works — at the level of gradients, attention, and system design — so I can build things that matter.
+**What I added.** Per-class Dice and surface-distance evaluation, Grad-CAM and Grad-CAM++ organ focus maps, spatial error maps, an export to 3D Slicer, and a fallback selective-scan interface for machines without the compiled Mamba kernels.
 
-My method: read the paper → derive the math → implement from scratch → understand what broke and why.
+**Result.** Macro mean Dice of 0.734 across 13 organs; foreground Dice of 0.924 with all organs merged. Large organs do well. The adrenal glands and duodenum score between 0.49 and 0.55, and the chart shows them as they are.
 
-<br>
+[Repository](https://github.com/someshbharathwaj-ops/cv)
 
----
+### Evo Lab RAG
 
-## `◈ CURRENT FOCUS`
+*A modular, locally run question-answering pipeline over PDFs.*
 
-```yaml
-# Q3 2024 — Active Work
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/rag-dark.svg">
+  <img src="assets/rag-light.svg" alt="Pipeline from PDF loader, token chunks, embeddings and pgvector to top-k retrieval, bounded context, grounded prompt and a local model." width="100%">
+</picture>
 
-primary:
-  - name: "Transformer from Scratch"
-    phase: "Implementing multi-head attention (encoder block)"
-    reading: "Attention Is All You Need — Vaswani et al., 2017"
-    
-  - name: "GPT Architecture"  
-    phase: "Character-level → BPE tokenization → scaling"
-    reading: "Language Models are Few-Shot Learners — Brown et al., 2020"
+**Status.** Working prototype with two contributors; I made 23 of the 38 commits. Retrieval quality has not been measured, and there is no reranker.
 
-secondary:
-  - name: "Financial Sentiment Intelligence"
-    phase: "Data pipeline + FinBERT integration"
-    
-  - name: "RAG System"
-    phase: "Research & architecture planning"
+**How it works.** PyMuPDF extraction, token chunking with deterministic IDs, `bge-base-en-v1.5` embeddings, and cosine search over Supabase PostgreSQL with pgvector (HNSW index). Writes are idempotent through a content hash. A score threshold and a context budget bound the prompt, and a local Ollama model answers from that context only.
 
-math_this_week:
-  - "Layer Normalization derivation — training stability"
-  - "Variational inference — ELBO derivation"
-  - "Relative positional encodings (RoPE vs ALiBi)"
+[Repository](https://github.com/someshbharathwaj-ops/Evo_lab_Rag)
 
-dsa: "Dynamic Programming (interval DP) · LeetCode streak: 18d"
-```
+## Additional projects
 
-<br>
+**Systems and applications**
 
----
+- [Log Analytics Pipeline](https://github.com/someshbharathwaj-ops/Log_Analytics_Pipeline): a FastAPI backend with a functional, stream-based log pipeline and a Next.js dashboard. 48 tests pass.
+- [Invoice Extractor](https://github.com/someshbharathwaj-ops/invoice-extractor): a prototype for PDF invoice field extraction with a staged retrieval pipeline, FastAPI backend and Next.js frontend. The dashboard tables still use demo records.
 
-## `◈ PROJECTS`
+**Machine learning from first principles**
 
-<br>
+- [IPL Predictor](https://github.com/someshbharathwaj-ops/Ipl_Predictor): a match-winner model trained with a hand-written, micrograd-style autograd engine, served through FastAPI and React. No held-out evaluation is published yet.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+**Computer vision**
 
-### 🔧 Transformer from Scratch
-`IN PROGRESS` &nbsp;·&nbsp; `PyTorch` &nbsp;·&nbsp; `NumPy`
+- [Road damage detection](https://github.com/someshbharathwaj-ops/crackathon): YOLOv8 with transfer learning at 1024 px for five damage classes, built for a detection challenge. The repository records no competition score.
 
-Building the complete encoder-decoder architecture from the Vaswani et al. paper — scaled dot-product attention, multi-head attention, positional encoding, and full training loop — with **no high-level shortcuts**.
+## Current workbench
 
-**Goal:** Train on a translation task. Understand every gradient.
+- Extending the Swin-UMamba study with spatial error analysis and 3D Slicer export (latest commits, November 2026).
+- Validating Recall's AI mentor end to end (latest commits, October 2026).
+- Designing EvoAcademy, an evolutionary-algorithms mentor. Its repository has no code yet, so there is nothing to review; I will link it when there is.
 
-```
-Encoder   ████████░░  80%
-Decoder   ████░░░░░░  40%
-Training  ██░░░░░░░░  20%
-```
+## Engineering toolkit
 
-[→ Repository](#)
+Listed only where a repository above uses it.
 
-</td>
-<td width="50%" valign="top">
+| Area | Used | Where |
+| :-- | :-- | :-- |
+| Languages | Python, TypeScript, JavaScript, Java | Recall, Log Analytics, IPL Predictor, coursework solutions |
+| Models | PyTorch with nnU-Net, Ultralytics YOLOv8, SentenceTransformers, a hand-written autograd engine | Swin-UMamba study, road damage, Evo Lab RAG, IPL Predictor |
+| Backend | FastAPI, Pydantic, SQLAlchemy, Alembic | Recall, Log Analytics, Invoice Extractor |
+| Frontend | Next.js, React | Recall, Log Analytics, IPL Predictor |
+| Data and retrieval | PostgreSQL with pgvector, Supabase, SQLite | Recall, Evo Lab RAG |
+| Engineering practice | pytest, Ruff, mypy, GitHub Actions, Docker | Recall, Log Analytics |
 
-### 🧠 GPT from Scratch
-`IN PROGRESS` &nbsp;·&nbsp; `PyTorch` &nbsp;·&nbsp; `tiktoken`
+## Engineering approach
 
-Autoregressive decoder-only Transformer. Starting character-level (Shakespeare), moving to BPE tokenization, then scaling experiments tracking loss curves and emergent behavior across model sizes.
+**Put authority where it can be tested.** In Recall, marks come from code that can be unit-tested; the model's role is limited to explanation.
 
-**Goal:** Reproduce nanoGPT. Understand scaling laws empirically.
+**Report the weak numbers.** The Swin-UMamba chart includes the organs the model segments badly, and states the setup that limits comparison with the paper.
 
-```
-Char-level GPT   ██████░░░░  60%
-BPE Tokenizer    ███░░░░░░░  30%
-Scaling Expts    ░░░░░░░░░░   0%
-```
+**Say what is missing.** Project notes above state when there is no evaluation, no reranker or no code yet.
 
-[→ Repository](#)
+**Build the mechanism once.** The IPL Predictor trains on an autograd engine I wrote, because backpropagation is easier to trust after writing it.
 
-</td>
-</tr>
+## Evidence
 
-<tr>
-<td width="50%" valign="top">
+Test suites last run on 2 December 2026.
 
-### 📚 RAG System
-`PLANNED` &nbsp;·&nbsp; `FAISS` &nbsp;·&nbsp; `LangChain` &nbsp;·&nbsp; `FastAPI`
+| Repository | Check | Result |
+| :-- | :-- | :-- |
+| Recall | pytest, full backend suite | 144 passed |
+| Log Analytics Pipeline | pytest | 48 passed |
+| Invoice Extractor | unittest | 6 passed |
+| Swin-UMamba study | committed evaluation tables | `outputs/test_per_class_summary.csv` |
 
-End-to-end retrieval-augmented generation: document ingestion, chunking strategy comparison, embedding + FAISS indexing, retrieval re-ranking, and faithfulness evaluation via RAGAS.
+## Beyond code
 
-**Goal:** Production-grade RAG. Evaluate retrieval quality rigorously.
+Contributed to event design and logistics for ACM COMPUTE 2026 at Amrita (scheduled 3–5 December 2026).
 
-```
-Architecture   ████████░░  80% (design)
-Implementation ░░░░░░░░░░   0% (Q4 start)
-```
+## Contact
 
-[→ Repository](#)
+The best route is an issue or discussion on the relevant repository. I welcome corrections to anything above.
 
-</td>
-<td width="50%" valign="top">
-
-### 📈 Financial Sentiment Intelligence
-`IN PROGRESS` &nbsp;·&nbsp; `HuggingFace` &nbsp;·&nbsp; `spaCy` &nbsp;·&nbsp; `Pandas`
-
-NLP pipeline aggregating news, earnings calls, and market signals into sentiment scores. Analyzing correlation between rolling sentiment vectors and next-day price movement.
-
-**Goal:** First honest correlation result between NLP signals and returns.
-
-```
-Data Pipeline  ██████████ 100%
-FinBERT Scores █████████░  90%
-Correlation    ████░░░░░░  40%
-```
-
-[→ Repository](#)
-
-</td>
-</tr>
-
-<tr>
-<td width="50%" valign="top">
-
-### 🦠 Pneumonia Detection
-`COMPLETED` &nbsp;·&nbsp; `TensorFlow` &nbsp;·&nbsp; `OpenCV`
-
-CNN classifier on Kaggle Chest X-Ray dataset. Compared scratch training vs transfer learning (VGG16, ResNet50). Optimized for recall — false negatives matter more than accuracy in medical context.
-
-**Result:** 93.2% accuracy · 0.97 AUC (ResNet50 fine-tuned)
-
-[→ Repository](#)
-
-</td>
-<td width="50%" valign="top">
-
-### 💳 Credit Card Fraud Detection
-`COMPLETED` &nbsp;·&nbsp; `XGBoost` &nbsp;·&nbsp; `LightGBM`
-
-Binary classification with 0.17% positive rate. Explored SMOTE, class weighting, and threshold tuning. Final metric: precision-recall AUC — not accuracy, which is meaningless here.
-
-**Result:** 98.7% ROC-AUC · 89% Precision @ 85% Recall
-
-[→ Repository](#)
-
-</td>
-</tr>
-</table>
-
-<br>
-
----
-
-## `◈ TECH STACK`
-
-<div align="center">
-
-**— Languages —**
-
-![Python](https://img.shields.io/badge/Python-Expert-3776AB?style=flat-square&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C++-Comfortable-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-Proficient-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-Comfortable-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-
-**— AI / ML —**
-
-![PyTorch](https://img.shields.io/badge/PyTorch-Proficient-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-Proficient-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-Proficient-FFD21F?style=flat-square&logo=huggingface&logoColor=black)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-Expert-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-Proficient-1A5276?style=flat-square&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-Learning-1C3C3C?style=flat-square)
-
-**— Data & Infra —**
-
-![NumPy](https://img.shields.io/badge/NumPy-Expert-013243?style=flat-square&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-Expert-150458?style=flat-square&logo=pandas&logoColor=white)
-![FAISS](https://img.shields.io/badge/FAISS-Learning-0084FF?style=flat-square&logo=meta&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Comfortable-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Learning-2496ED?style=flat-square&logo=docker&logoColor=white)
-
-</div>
-
-<br>
-
----
-
-## `◈ WHERE I AM`
-
-> Not a roadmap. A progress log — what's done, what's live, what's next on the workbench.
-
-<br>
-
-```
-  MATHEMATICS          ██████████████████░░  done — gaps in variational inference
-  ML CORE              ████████████████████  done — classical ML solid
-  DEEP LEARNING        ████████████████░░░░  active — sequence models, layer norm
-  TRANSFORMERS         █████████░░░░░░░░░░░  active — building encoder now
-  ─────────────────────────────────────────────────────────────────────────
-  LLMs                 ████░░░░░░░░░░░░░░░░  GPT from scratch in parallel
-  AI SYSTEMS / RAG     ██░░░░░░░░░░░░░░░░░░  architecture phase, Q4 start
-  RESEARCH / OSS       ░░░░░░░░░░░░░░░░░░░░  after systems foundation
-```
-
-<br>
-
-**What each bar actually represents:**
-
-| Track | Where I am right now |
-|-------|----------------------|
-| **Mathematics** | SVD, PCA, MLE — solid. Variational inference (ELBO) is the current gap. |
-| **Deep Learning** | CNNs, ResNets, LSTMs done. Layer Norm derivation + training stability active. |
-| **Transformers** | Scaled dot-product attention implemented. Encoder block in progress. |
-| **LLMs** | Running GPT character-level in parallel — understand autoregression first. |
-| **RAG / Systems** | Reading RAG paper + LlamaIndex. Architecture designed, coding starts Q4. |
-
-<br>
-
-**Math depth this month:**
-
-```
-Linear Algebra    [▓▓▓▓▓▓▓▓▓░] 90%   · SVD, PCA — done
-Calculus          [▓▓▓▓▓▓▓░░░] 70%   · Matrix calculus for backprop — active  
-Probability       [▓▓▓▓▓▓░░░░] 60%   · Variational inference — in progress
-Optimization      [▓▓▓▓░░░░░░] 40%   · Second-order methods — queued
-```
-
-<br>
-
----
-
-## `◈ GITHUB ACTIVITY`
-
-<br>
-
-<div align="center">
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=someshbharathwaj-ops&show_icons=true&hide_border=true&bg_color=080B14&title_color=7C3AED&icon_color=06B6D4&text_color=94A3B8&ring_color=7C3AED&rank_icon=github&include_all_commits=true" />
-&nbsp;
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=someshbharathwaj-ops&layout=compact&hide_border=true&bg_color=080B14&title_color=7C3AED&text_color=94A3B8&langs_count=6" />
-
-<br><br>
-
-<img width="92%" src="https://github-readme-streak-stats.herokuapp.com?user=someshbharathwaj-ops&hide_border=true&background=080B14&ring=7C3AED&fire=06B6D4&currStreakLabel=94A3B8&sideLabels=94A3B8&dates=4B5563&stroke=1e1b4b&currStreakNum=E2E8F0&sideNums=E2E8F0" />
-
-<br><br>
-
-<img width="92%" src="https://github-readme-activity-graph.vercel.app/graph?username=someshbharathwaj-ops&bg_color=080B14&color=7C3AED&line=7C3AED&point=06B6D4&hide_border=true&area=true&area_color=1e1b4b" />
-
-</div>
-
-<br>
-
----
-
-## `◈ WHAT I'M NOT DOING`
-
-Worth being honest about tradeoffs:
-
-```
-✗  Chasing hackathon certificates
-✗  Completing MOOCs without reading the underlying papers  
-✗  Learning 10 new frameworks simultaneously
-✗  Optimizing for LinkedIn metrics
-✗  Following "learn AI in 30 days" content
-
-✓  Reading papers before tutorials
-✓  Implementing architectures before using libraries
-✓  Keeping this profile current, not polished for appearance
-```
-
-<br>
-
----
-
-## `◈ ACTIVE CHECKLIST`
-
-> Things I'm working through right now. Not goals — tasks.
-
-```
-  This quarter
-  ─────────────────────────────────────────────────────────────────
-  ◻  Transformer: encoder + decoder complete, train on IWSLT subset
-  ◻  GPT: character-level done, val loss < 1.5 on Shakespeare
-  ◻  RAG: minimal prototype working — local docs → FAISS → generation
-  ◻  LeetCode: 150 problems (DP, graphs, trees patterns done)
-  ◻  3 project READMEs — architecture diagrams + honest result tables
-  
-  Ongoing
-  ─────────────────────────────────────────────────────────────────
-  ◻  Read + annotate 1 foundational paper per week
-  ◼  DSA daily (~45 min) — current: interval DP
-  ◼  Layer Norm derivation — why it stabilizes Transformer training
-```
-
-<br>
-
----
-
-## `◈ CONNECT`
-
-```
-I'm open to:
-
-  → Technical discussions on AI/ML architecture and implementation
-  → Research collaboration with students working on similar problems  
-  → Internship opportunities in AI/ML Engineering or Research
-  → Feedback on any of my implementations (especially if something's wrong)
-
-  Email:    your@email.com
-  LinkedIn: linkedin.com/in/your-profile
-```
-
-<br>
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:080B14,50:1e1b4b,100:312e81&height=120&section=footer&fontSize=14&fontColor=4B5563&desc=Updated%20regularly%20%C2%B7%20Honest%20about%20progress&descAlignY=65&descSize=12&descColor=4B5563" width="100%"/>
-
-</div>
+<!--
+Add verified contact links here before publishing, for example:
+[Email](mailto:ADDRESS) | [LinkedIn](https://www.linkedin.com/in/HANDLE)
+-->
